@@ -138,7 +138,7 @@ export function SubModePage() {
           />
         </section>
 
-        <section className="space-y-2">
+        <section className="rounded-xl border border-gray-200 bg-white p-4">
           <PEClassListsWidget />
         </section>
 
