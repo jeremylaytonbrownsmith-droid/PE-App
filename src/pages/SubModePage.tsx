@@ -12,6 +12,7 @@ import { listLessons } from '../lib/lessonStore';
 import { PrintButton } from '../components/ui/PrintButton';
 import { InfoBox } from '../components/boxes/InfoBox';
 import { LessonCard } from '../components/lesson/LessonCard';
+import { PEClassListsWidget } from '../components/subMode/PEClassListsWidget';
 
 function inRange(dateIso: string, start?: string, end?: string): boolean {
   if (!start || !end) return false;
@@ -122,6 +123,23 @@ export function SubModePage() {
               ))}
             </ul>
           </div>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-semibold text-gray-900">Which Day Is It? (A/B/C/D Rotation)</h2>
+          <p className="text-xs text-gray-500">
+            Ask the first class of the day (5th grade) their teacher's name, then match it in this calendar to find
+            today's letter day.
+          </p>
+          <img
+            src="/images/pe-day-rotation-calendar.jpg"
+            alt="Wake County Public School System 2026-2027 traditional calendar, showing the A/B/C/D rotation for each school day"
+            className="w-full rounded-xl border border-gray-200"
+          />
+        </section>
+
+        <section className="space-y-2">
+          <PEClassListsWidget />
         </section>
 
         {guides.length > 0 && (() => {
