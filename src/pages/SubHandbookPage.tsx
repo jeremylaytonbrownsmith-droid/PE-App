@@ -171,10 +171,35 @@ export function SubHandbookPage() {
           />
         </label>
         <label className="text-sm space-y-1 block">
-          <span className="font-medium text-gray-700">Emergency procedures (fire drill, lockdown/intruder, severe weather/tornado, injury)</span>
+          <span className="font-medium text-gray-700">🔥 Fire drill - one step per line</span>
+          <p className="text-xs text-gray-500">
+            Shown as its own highlighted, numbered box on the sub link - this is too important to bury in a
+            paragraph.
+          </p>
           <textarea
             className="w-full rounded-lg border border-gray-300 px-3 py-2"
             rows={4}
+            placeholder={'Exit through the doors closest to the bus loop.\nTurn right and walk up the bus loop...'}
+            value={handbook.fireDrillProcedure ?? ''}
+            onChange={(e) => setHandbook({ ...handbook, fireDrillProcedure: e.target.value })}
+          />
+        </label>
+        <label className="text-sm space-y-1 block">
+          <span className="font-medium text-gray-700">🔒 Lockdown drill - one step per line</span>
+          <p className="text-xs text-gray-500">Also shown as its own highlighted, numbered box on the sub link.</p>
+          <textarea
+            className="w-full rounded-lg border border-gray-300 px-3 py-2"
+            rows={4}
+            placeholder={'Get every student into the equipment closet next to my office.\nLock the office door...'}
+            value={handbook.lockdownProcedure ?? ''}
+            onChange={(e) => setHandbook({ ...handbook, lockdownProcedure: e.target.value })}
+          />
+        </label>
+        <label className="text-sm space-y-1 block">
+          <span className="font-medium text-gray-700">Other emergency procedures (severe weather/tornado, injury, etc.)</span>
+          <textarea
+            className="w-full rounded-lg border border-gray-300 px-3 py-2"
+            rows={3}
             value={handbook.emergencyProcedures}
             onChange={(e) => setHandbook({ ...handbook, emergencyProcedures: e.target.value })}
           />

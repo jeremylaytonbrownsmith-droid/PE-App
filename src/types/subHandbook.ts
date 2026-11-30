@@ -2,7 +2,12 @@ export interface SubHandbook {
   id: 'default';
   welcomeMessage: string;
   importantContacts: string;
+  /** Catch-all for anything not covered by fireDrillProcedure/lockdownProcedure (severe weather, injury, etc). */
   emergencyProcedures: string;
+  /** Step-by-step, one step per line - rendered as a numbered list and highlighted prominently on /sub. */
+  fireDrillProcedure?: string;
+  /** Step-by-step, one step per line - rendered as a numbered list and highlighted prominently on /sub. */
+  lockdownProcedure?: string;
   equipmentNotes: string;
   coverageStart?: string;
   coverageEnd?: string;
@@ -19,6 +24,8 @@ export const EMPTY_SUB_HANDBOOK: SubHandbook = {
   welcomeMessage: '',
   importantContacts: '',
   emergencyProcedures: '',
+  fireDrillProcedure: '',
+  lockdownProcedure: '',
   equipmentNotes: '',
   updatedAt: 0,
 };

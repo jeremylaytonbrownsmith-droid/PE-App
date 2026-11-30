@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Shuffle, AlertTriangle, MapPin } from 'lucide-react';
+import { Search, Shuffle, AlertTriangle, MapPin, Flame, Lock } from 'lucide-react';
 import type { SubHandbook } from '../types/subHandbook';
 import type { PacingGuide } from '../types/pacing';
 import type { Lesson } from '../types/lesson';
@@ -17,6 +17,10 @@ import { PEClassListsWidget } from '../components/subMode/PEClassListsWidget';
 function inRange(dateIso: string, start?: string, end?: string): boolean {
   if (!start || !end) return false;
   return dateIso >= start && dateIso <= end;
+}
+
+function stepsOf(text?: string): string[] {
+  return (text ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
 }
 
 export function SubModePage() {
@@ -66,6 +70,8 @@ export function SubModePage() {
   if (!handbook) return <div className="min-h-screen flex items-center justify-center text-gray-400">Loading…</div>;
 
   const hasContactInfo = handbook.importantContacts || handbook.emergencyProcedures;
+  const fireDrillSteps = stepsOf(handbook.fireDrillProcedure);
+  const lockdownSteps = stepsOf(handbook.lockdownProcedure);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -95,6 +101,40 @@ export function SubModePage() {
             <p className="mt-1">No other contact info has been added yet - if you need help, ask any teacher nearby or go to the front office.</p>
           )}
         </InfoBox>
+
+        {fireDrillSteps.length > 0 && (
+          <InfoBox
+            color="orange"
+            title={
+              <span className="flex items-center gap-1.5 text-base">
+                <Flame size={18} /> Fire Drill
+              </span>
+            }
+          >
+            <ol className="list-decimal pl-5 space-y-1 mt-1">
+              {fireDrillSteps.map((step, i) => (
+                <li key={i}>{step}</li>
+              ))}
+            </ol>
+          </InfoBox>
+        )}
+
+        {lockdownSteps.length > 0 && (
+          <InfoBox
+            color="purple"
+            title={
+              <span className="flex items-center gap-1.5 text-base">
+                <Lock size={18} /> Lockdown Drill
+              </span>
+            }
+          >
+            <ol className="list-decimal pl-5 space-y-1 mt-1">
+              {lockdownSteps.map((step, i) => (
+                <li key={i}>{step}</li>
+              ))}
+            </ol>
+          </InfoBox>
+        )}
 
         {handbook.welcomeMessage && (
           <div className="rounded-xl border border-gray-200 bg-white p-4">
