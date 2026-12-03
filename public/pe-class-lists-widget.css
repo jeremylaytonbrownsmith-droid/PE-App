@@ -5,7 +5,7 @@
 #egc{--navy:#15803d;--green:#16a34a;--green-ink:#15803d;--bg:transparent;--surface:#fff;--surface-2:#f3f4f6;--line:#e5e7eb;--fg:#111827;--muted:#6b7280;--bad:#dc2626;--bad-bg:#fef2f2;--good:#15803d;--good-bg:#dcfce7;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg);padding:0;max-width:none;margin:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
 #egc *,#egc *::before,#egc *::after{box-sizing:border-box}
-#egc h2{font-size:1rem;font-weight:600;margin:0;color:#111827}
+#egc h2{display:none}
 #egc h3{font-size:.95rem;font-weight:600;margin:18px 0 6px;color:#111827}
 #egc .note{color:var(--muted);font-size:.8rem;margin:6px 0 0}
 #egc input,#egc select{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);width:100%;min-width:0}

@@ -32,3 +32,12 @@ body {
     background: #fff;
   }
 }
+
+/* Collapsible <details> sections (used on the sub page) - hide the native marker triangle so a
+   custom chevron icon is the only disclosure indicator, consistently across browsers. */
+.disclosure > summary {
+  list-style: none;
+}
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}

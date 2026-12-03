@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Shuffle, AlertTriangle, MapPin, Flame, Lock } from 'lucide-react';
+import { Search, Shuffle, AlertTriangle, MapPin, Flame, Lock, ChevronRight } from 'lucide-react';
 import type { SubHandbook } from '../types/subHandbook';
 import type { PacingGuide } from '../types/pacing';
 import type { Lesson } from '../types/lesson';
@@ -21,6 +21,23 @@ function inRange(dateIso: string, start?: string, end?: string): boolean {
 
 function stepsOf(text?: string): string[] {
   return (text ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
+}
+
+/** A collapsed-by-default section, so long reference content (a calendar image, a full class
+ * roster tool) doesn't force endless scrolling before reaching the lesson/search further down. */
+function Disclosure({ title, subtitle, defaultOpen, children }: { title: string; subtitle?: string; defaultOpen?: boolean; children: ReactNode }) {
+  return (
+    <details open={defaultOpen} className="disclosure group rounded-xl border border-gray-200 bg-white">
+      <summary className="flex items-center justify-between gap-2 cursor-pointer select-none p-4">
+        <span>
+          <span className="font-semibold text-gray-900">{title}</span>
+          {subtitle && <span className="block text-xs text-gray-500 font-normal mt-0.5">{subtitle}</span>}
+        </span>
+        <ChevronRight size={18} className="text-gray-400 shrink-0 transition-transform group-open:rotate-90" />
+      </summary>
+      <div className="px-4 pb-4 space-y-2">{children}</div>
+    </details>
+  );
 }
 
 export function SubModePage() {
@@ -165,8 +182,7 @@ export function SubModePage() {
           </div>
         </section>
 
-        <section className="space-y-2">
-          <h2 className="font-semibold text-gray-900">Which Day Is It? (A/B/C/D Rotation)</h2>
+        <Disclosure title="Which Day Is It? (A/B/C/D Rotation)" subtitle="Tap to see the calendar">
           <p className="text-xs text-gray-500">
             Ask the first class of the day (5th grade) their teacher's name, then match it in this calendar to find
             today's letter day.
@@ -176,11 +192,11 @@ export function SubModePage() {
             alt="Wake County Public School System 2026-2027 traditional calendar, showing the A/B/C/D rotation for each school day"
             className="w-full rounded-xl border border-gray-200"
           />
-        </section>
+        </Disclosure>
 
-        <section className="rounded-xl border border-gray-200 bg-white p-4">
+        <Disclosure title="Class Rosters & Groups" subtitle="Tap to find a student or make small groups">
           <PEClassListsWidget />
-        </section>
+        </Disclosure>
 
         {guides.length > 0 && (() => {
           const activeGuide = guides.find((g) => g.id === handbook.activeGuideId);
@@ -198,47 +214,74 @@ export function SubModePage() {
                 </Link>
               )}
               {otherGuides.length > 0 && (
-                <div className="space-y-2">
-                  <p className="text-xs text-gray-500">
-                    {activeGuide ? 'Other guides, if you want to take a look:' : 'No specific guide has been picked yet - here are all of them:'}
-                  </p>
-                  {otherGuides.map((g) => (
-                    <Link key={g.id} to={`/sub/pacing/${g.id}`} className="block rounded-xl border border-gray-200 bg-white p-3 hover:border-brand-300 transition">
-                      <p className="text-sm font-medium text-gray-900">{g.name}</p>
-                      <p className="text-xs text-gray-500">
-                        {g.grade} · {g.schoolYear} · {g.weeks.length} weeks
-                      </p>
-                    </Link>
-                  ))}
-                </div>
+                activeGuide ? (
+                  <details className="disclosure group">
+                    <summary className="flex items-center gap-1 cursor-pointer select-none text-xs text-gray-500">
+                      <ChevronRight size={14} className="text-gray-400 shrink-0 transition-transform group-open:rotate-90" />
+                      Other guides, if you want to take a look
+                    </summary>
+                    <div className="space-y-2 mt-2">
+                      {otherGuides.map((g) => (
+                        <Link key={g.id} to={`/sub/pacing/${g.id}`} className="block rounded-xl border border-gray-200 bg-white p-3 hover:border-brand-300 transition">
+                          <p className="text-sm font-medium text-gray-900">{g.name}</p>
+                          <p className="text-xs text-gray-500">
+                            {g.grade} · {g.schoolYear} · {g.weeks.length} weeks
+                          </p>
+                        </Link>
+                      ))}
+                    </div>
+                  </details>
+                ) : (
+                  <div className="space-y-2">
+                    <p className="text-xs text-gray-500">No specific guide has been picked yet - here are all of them:</p>
+                    {otherGuides.map((g) => (
+                      <Link key={g.id} to={`/sub/pacing/${g.id}`} className="block rounded-xl border border-gray-200 bg-white p-3 hover:border-brand-300 transition">
+                        <p className="text-sm font-medium text-gray-900">{g.name}</p>
+                        <p className="text-xs text-gray-500">
+                          {g.grade} · {g.schoolYear} · {g.weeks.length} weeks
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                )
               )}
             </section>
           );
         })()}
 
-        {coverageWeeks.length > 0 && (
-          <section className="space-y-2">
-            <h2 className="font-semibold text-gray-900">Today's / This Week's Plan</h2>
-            <div className="space-y-2">
-              {coverageWeeks.map((week) => {
-                const lesson = lessons.find((l) => l.id === week.lessonId);
-                return (
-                  <div key={`${week.guideName}-${week.weekNumber}`} className="rounded-xl border border-brand-200 bg-brand-50 p-3 flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-xs text-gray-500">{week.startDate}</p>
-                      <p className="text-sm font-medium text-gray-900">{week.unit || lesson?.title || '—'}</p>
+        {coverageWeeks.length > 0 && (() => {
+          const PREVIEW_COUNT = 3;
+          const preview = coverageWeeks.slice(0, PREVIEW_COUNT);
+          const remaining = coverageWeeks.length - preview.length;
+          return (
+            <section className="space-y-2">
+              <h2 className="font-semibold text-gray-900">Today's / This Week's Plan</h2>
+              <div className="space-y-2">
+                {preview.map((week) => {
+                  const lesson = lessons.find((l) => l.id === week.lessonId);
+                  return (
+                    <div key={`${week.guideName}-${week.weekNumber}`} className="rounded-xl border border-brand-200 bg-brand-50 p-3 flex items-center justify-between gap-2">
+                      <div>
+                        <p className="text-xs text-gray-500">{week.startDate}</p>
+                        <p className="text-sm font-medium text-gray-900">{week.unit || lesson?.title || '—'}</p>
+                      </div>
+                      {lesson && (
+                        <Link to={`/sub/lesson/${lesson.id}`} className="shrink-0 text-sm font-medium text-brand-700 hover:underline">
+                          View →
+                        </Link>
+                      )}
                     </div>
-                    {lesson && (
-                      <Link to={`/sub/lesson/${lesson.id}`} className="shrink-0 text-sm font-medium text-brand-700 hover:underline">
-                        View →
-                      </Link>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
+                  );
+                })}
+              </div>
+              {remaining > 0 && handbook.activeGuideId && (
+                <Link to={`/sub/pacing/${handbook.activeGuideId}`} className="block text-sm font-medium text-brand-700 hover:underline">
+                  +{remaining} more {remaining === 1 ? 'week' : 'weeks'} - view full plan →
+                </Link>
+              )}
+            </section>
+          );
+        })()}
 
         <section className="space-y-3">
           <h2 className="font-semibold text-gray-900">Find a Lesson</h2>
