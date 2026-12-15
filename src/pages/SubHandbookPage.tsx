@@ -205,10 +205,11 @@ export function SubHandbookPage() {
           />
         </label>
         <label className="text-sm space-y-1 block">
-          <span className="font-medium text-gray-700">Equipment notes (where things are kept, what's off-limits)</span>
+          <span className="font-medium text-gray-700">Equipment notes (where things are kept, what's off-limits, outside-recess requests)</span>
+          <p className="text-xs text-gray-500">Line breaks are kept as-is on the sub link, so feel free to format this as a short list.</p>
           <textarea
             className="w-full rounded-lg border border-gray-300 px-3 py-2"
-            rows={3}
+            rows={6}
             value={handbook.equipmentNotes}
             onChange={(e) => setHandbook({ ...handbook, equipmentNotes: e.target.value })}
           />

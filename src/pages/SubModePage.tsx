@@ -167,7 +167,7 @@ export function SubModePage() {
         {handbook.equipmentNotes && (
           <div className="rounded-xl border border-gray-200 bg-white p-4 flex gap-2.5">
             <MapPin size={18} className="text-brand-600 shrink-0 mt-0.5" />
-            <p className="text-sm text-gray-700">{handbook.equipmentNotes}</p>
+            <p className="text-sm text-gray-700 whitespace-pre-wrap">{handbook.equipmentNotes}</p>
           </div>
         )}
 
