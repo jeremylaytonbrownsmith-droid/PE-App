@@ -214,6 +214,19 @@ export function SubHandbookPage() {
             onChange={(e) => setHandbook({ ...handbook, equipmentNotes: e.target.value })}
           />
         </label>
+        <label className="text-sm space-y-1 block">
+          <span className="font-medium text-gray-700">What's been taught this year so far</span>
+          <p className="text-xs text-gray-500">
+            Helps the sub pick something that won't repeat a recent unit. Line breaks are kept as-is on the sub link.
+          </p>
+          <textarea
+            className="w-full rounded-lg border border-gray-300 px-3 py-2"
+            rows={3}
+            placeholder={'Already taught: Hula Hoop Skills, Floor Hockey, Fitness Testing, a little Throwing/Catching.\nStill wide open: Basketball, Soccer, Gymnastics, Dance, and other games.'}
+            value={handbook.taughtThisYearNote ?? ''}
+            onChange={(e) => setHandbook({ ...handbook, taughtThisYearNote: e.target.value })}
+          />
+        </label>
       </section>
 
       <section className="rounded-xl border-2 border-brand-300 bg-brand-50 p-4 space-y-4">

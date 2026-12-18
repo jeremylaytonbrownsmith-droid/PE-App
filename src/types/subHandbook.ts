@@ -9,6 +9,9 @@ export interface SubHandbook {
   /** Step-by-step, one step per line - rendered as a numbered list and highlighted prominently on /sub. */
   lockdownProcedure?: string;
   equipmentNotes: string;
+  /** What's already been taught this year, and what's still open - helps the sub pick a lesson
+   * that won't repeat recent units. Free text, shown on /sub near lesson selection. */
+  taughtThisYearNote?: string;
   coverageStart?: string;
   coverageEnd?: string;
   /** Which single pacing guide "Today's / This Week's Plan" should pull from. Several guides
@@ -27,6 +30,7 @@ export const EMPTY_SUB_HANDBOOK: SubHandbook = {
   fireDrillProcedure: '',
   lockdownProcedure: '',
   equipmentNotes: '',
+  taughtThisYearNote: '',
   updatedAt: 0,
 };
 

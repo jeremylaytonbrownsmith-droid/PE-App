@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Shuffle, AlertTriangle, MapPin, Flame, Lock, ChevronRight } from 'lucide-react';
+import { Search, Shuffle, AlertTriangle, MapPin, Flame, Lock, ChevronRight, ListChecks } from 'lucide-react';
 import type { SubHandbook } from '../types/subHandbook';
 import type { PacingGuide } from '../types/pacing';
 import type { Lesson } from '../types/lesson';
@@ -282,6 +282,13 @@ export function SubModePage() {
             </section>
           );
         })()}
+
+        {handbook.taughtThisYearNote && (
+          <div className="rounded-xl border border-gray-200 bg-white p-4 flex gap-2.5">
+            <ListChecks size={18} className="text-brand-600 shrink-0 mt-0.5" />
+            <p className="text-sm text-gray-700 whitespace-pre-wrap">{handbook.taughtThisYearNote}</p>
+          </div>
+        )}
 
         <section className="space-y-3">
           <h2 className="font-semibold text-gray-900">Find a Lesson</h2>
